@@ -1,0 +1,46 @@
+# StageHire.in Backend + PostgreSQL
+
+## Render Deploy Steps
+
+### 1. GitHub upload
+Upload this full folder to GitHub repo, example: `stagehire-backend`.
+
+### 2. Create PostgreSQL on Render
+Render Dashboard → New + → PostgreSQL
+Name: `stagehire-db`
+
+Copy the **Internal Database URL**.
+
+### 3. Create Web Service
+Render Dashboard → New + → Web Service
+Connect GitHub repo.
+
+Settings:
+- Environment: Node
+- Build Command: `npm install`
+- Start Command: `npm start`
+
+### 4. Environment Variables
+In Render Web Service → Environment:
+
+`DATABASE_URL` = Internal Database URL from Render PostgreSQL  
+`NODE_ENV` = `production`  
+`JWT_SECRET` = any long random password  
+`ADMIN_PASSWORD` = your admin login password
+
+### 5. Open Admin Panel
+After deploy:
+`https://your-render-url.onrender.com/admin.html`
+
+Default local admin password:
+`admin123`
+
+Change it on Render using `ADMIN_PASSWORD`.
+
+## API Features
+- Candidates save/update
+- Jobs save/search
+- Candidate availability
+- Admin panel
+- Excel export all candidates
+- Excel export category-wise sheets
